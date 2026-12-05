@@ -1,4 +1,4 @@
-import { useWellnessState, useWellnessDispatch } from '../contexts/WellnessContext';
+import { useWellnessState, useWellnessDispatch } from '../hooks/WellnessContextHooks';
 import TipCard from '../components/TipCard';
 import Button from '../components/Button';
 import { REMOVE_TIP } from '../contexts/actions';

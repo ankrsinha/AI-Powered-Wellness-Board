@@ -1,12 +1,15 @@
-import { TIPS_SCHEMA, DETAIL_SCHEMA } from './schemas.js';
-import { constructTipsPrompt, constructDetailPrompt } from './prompts.js';
-import { fetchLLMResponse } from './api.js';
+import { fetchLLMResponse } from "./api.js";
 
 export const generateTips = async (profile) => {
-  const prompt = constructTipsPrompt(profile);
-  const jsonResponse = await fetchLLMResponse(TIPS_SCHEMA, prompt);
+  const jsonResponse = await fetchLLMResponse("tips", {
+    profile,
+  });
 
-  if (!jsonResponse.tips || jsonResponse.tips.length !== 5) {
+  if (
+    !jsonResponse.tips ||
+    !Array.isArray(jsonResponse.tips) ||
+    jsonResponse.tips.length !== 5
+  ) {
     throw new Error("AI returned incorrect tip count.");
   }
 
@@ -14,10 +17,15 @@ export const generateTips = async (profile) => {
 };
 
 export const getTipDetail = async (tipContext) => {
-  const prompt = constructDetailPrompt(tipContext);
-  const jsonResponse = await fetchLLMResponse(DETAIL_SCHEMA, prompt);
+  const jsonResponse = await fetchLLMResponse("detail", {
+    tipContext,
+  });
 
-  if (!jsonResponse.explanation || !jsonResponse.steps) {
+  if (
+    !jsonResponse.explanation ||
+    !Array.isArray(jsonResponse.steps) ||
+    jsonResponse.steps.length < 4
+  ) {
     throw new Error("AI returned incomplete detail information.");
   }
 

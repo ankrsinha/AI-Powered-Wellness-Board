@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useWellnessState, useWellnessDispatch } from '../contexts/WellnessContext';
+import { useWellnessState, useWellnessDispatch } from '../hooks/WellnessContextHooks';
 import Button from '../components/Button';
 import LoadingIndicator from '../components/LoadingIndicator';
 import { SET_PROFILE, FETCH_TIPS_LOADING } from '../contexts/actions';
