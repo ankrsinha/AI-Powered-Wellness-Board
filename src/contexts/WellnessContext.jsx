@@ -1,4 +1,4 @@
-import React, { createContext, useReducer, useContext, useEffect, useCallback } from 'react';
+import React, { useReducer, useEffect, useCallback } from 'react';
 import useLocalStorage from '../hooks/useLocalStorage';
 import { generateTips, getTipDetail } from '../aiService/index.js';
 import {
@@ -12,9 +12,10 @@ import {
   REMOVE_TIP,
 } from './actions';
 
-// Context Definitions 
-const WellnessStateContext = createContext(null);
-const WellnessDispatchContext = createContext(null);
+import {
+  WellnessStateContext,
+  WellnessDispatchContext,
+} from './WellnessContexts'
 
 // State Initialization
 const initialTransientState = {
@@ -144,21 +145,4 @@ export const WellnessProvider = ({ children }) => {
       </WellnessStateContext.Provider>
     </WellnessDispatchContext.Provider>
   );
-};
-
-// Custom Hooks
-export const useWellnessState = () => {
-  const context = useContext(WellnessStateContext);
-  if (context === null) {
-    throw new Error('useWellnessState must be used within a WellnessProvider');
-  }
-  return context;
-};
-
-export const useWellnessDispatch = () => {
-  const context = useContext(WellnessDispatchContext);
-  if (context === null) {
-    throw new Error('useWellnessDispatch must be used within a WellnessProvider');
-  }
-  return context;
 };

@@ -1,5 +1,5 @@
 import "./App.css";
-import { useWellnessState } from "./contexts/WellnessContext";
+import { useWellnessState } from "./hooks/WellnessContextHooks";
 import NavBar from "./components/Navbar";
 import ProfileScreen from "./screens/ProfileScreen";
 import TipBoardScreen from "./screens/TipBoardScreen";

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useWellnessState, useWellnessDispatch } from '../contexts/WellnessContext';
+import { useWellnessState, useWellnessDispatch } from '../hooks/WellnessContextHooks';
 import Button from '../components/Button';
 import { SAVE_TIP, SET_CURRENT_SCREEN } from '../contexts/actions';
 

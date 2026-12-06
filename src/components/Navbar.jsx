@@ -1,4 +1,7 @@
-import { useWellnessState, useWellnessDispatch } from "../contexts/WellnessContext";
+import {
+  useWellnessState,
+  useWellnessDispatch,
+} from '../hooks/WellnessContextHooks'
 import { SET_CURRENT_SCREEN } from "../contexts/actions";
 
 const NavBar = () => {
