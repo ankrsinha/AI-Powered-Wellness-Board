@@ -23,3 +23,12 @@ logs/
 .idea/
 .DS_Store
 .vercel
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.env
+
+.vercel/*
